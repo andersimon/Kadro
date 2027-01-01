@@ -1,0 +1,29 @@
+[package]
+name = "kadro"
+version = "0.1.0"
+edition = "2024"
+authors = ["Ander Simón"]
+description = "Kadro: standalone video studio extracted from kiri"
+publish = false
+license = "Apache-2.0"
+
+[features]
+default = []
+# Enable the full studio UI when standalone adapters for tema/i18n/claves are wired up.
+standalone-ui = ["dep:gpui-kit"]
+
+[dependencies]
+gpui-kit = { version = "=1.1.0", features = ["syntect"], optional = true }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+anyhow = "1"
+uuid = { version = "1", features = ["v4", "v5"] }
+base64 = "0.22"
+image = { version = "=0.25.10", default-features = false, features = ["png", "bmp"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Networking_WinHttp", "Win32_Security_Credentials", "Win32_Storage_FileSystem", "Win32_System_Threading"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+trim-paths = "all"
